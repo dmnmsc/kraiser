@@ -201,7 +201,7 @@ WINDOW_ID=$(kdotool search | while read id; do
 
     if [[ "$PROCESS_NAME" == *"$APP_PROCESS"* ]]; then
         WINDOW_TITLE=$(kdotool getwindowname "$id" 2>/dev/null)
-        WINDOW_CLASS=$(kdotool getwindowclass "$id" 2>/dev/null)
+        WINDOW_CLASS=$(kdotool getwindowclassname "$id" 2>/dev/null)
 
         if [[ "$WINDOW_TITLE" =~ "$APP_NAME_OR_CLASS" || "$WINDOW_CLASS" =~ "$APP_NAME_OR_CLASS" ]]; then
             echo "$id"
